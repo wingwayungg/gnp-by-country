@@ -21,8 +21,7 @@ type PromptFormProps = {
 };
 
 const PromptForm = ({ initialState, onQuestion }: PromptFormProps) => {
-    // the form could submit without JS.
-    // as tradeoff, the question is cleared every time after submission
+    // the form could submit without JS
     const [state, formAction, pending] = useActionState<AskState, FormData>(askQuestion, initialState);
 
     return (
@@ -40,7 +39,17 @@ const PromptForm = ({ initialState, onQuestion }: PromptFormProps) => {
                             <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
                         </svg>
                     </span>
-                    <input type="text" name="question" required placeholder="Ask AI about this data — e.g. “top 5 countries by GNP per person”" aria-label="Ask AI a question about the GNP data" maxLength={500} className={`${styles.input} flex-grow-1 bg-transparent border-0`} />
+                    <input
+                        type="text"
+                        name="question"
+                        required
+                        pattern=".*\S.*" // native required/pattern validation rejects whitespace-only even without JS
+                        title="Enter a question"
+                        placeholder="Ask AI about this data — e.g. “top 5 countries by GNP per person”"
+                        aria-label="Ask AI a question about the GNP data"
+                        maxLength={500}
+                        className={`${styles.input} flex-grow-1 bg-transparent border-0`}
+                    />
                     <button type="submit" aria-label="Send prompt" disabled={pending} className={`${styles.send} ${pending ? styles.sending : ""} flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle border-0`}>
                         {pending ? (
                             <output className="spinner-border spinner-border-sm" aria-hidden="true" />
