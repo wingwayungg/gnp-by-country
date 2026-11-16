@@ -37,6 +37,8 @@ The last four rows show the guardrails: a question unrelated to the dataset gets
 
   - **AI Question Answering**. The entire dataset (pre-sorted by value) passed in as a system instruction plus the user's question are sent to Gemini. The pre-sorting allows ranking questions like "top 5" are answered by reading consecutive lines rather than sorting all numbers in model, prone to error from my test result. Gemini by default uses [implicit context caching](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview#implicit-caching) as it recognizes identical instruction (i.e. dataset) on every request even thought the question changes, so the LLM answers faster by reusing internal cached neural states. Explicit caching is avoided on purpose: it makes no sense to keep the data in memory for a low-traffic personal site every hour.
 
+  - **Rate Limiting**. Each visitor (keyed by IP, IPv6 by its /64 prefix) can ask 5 questions per minute and 30 per day. To check per IP, the counters live in [Upstash Redis](https://upstash.com/) rather than in server memory, because on a serverless host every instance would otherwise keep its own count.
+
 ## Quality Control
 Lighthouse serve as an excellent tool to measure and ensure the quality of the webpage.
 <br />

@@ -2,6 +2,7 @@
 
 import { ApiError, FinishReason, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { DATA_YEAR, fetchCountryGDP } from "@lib/countryData";
+import { checkRateLimit } from "@lib/rateLimit";
 import { AskState } from "@type/askType";
 
 const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite"; // Flash-Lite is the quickest to first token; the larger Flash models spend longer reasoning before they answer
@@ -43,6 +44,19 @@ export async function askQuestion(_prevState: AskState, formData: FormData): Pro
     }
     if (!API_KEY) {
         return failed(question, "The AI service is not configured.");
+    }
+
+    // After validation so rejected input never uses up a visitor's quota, and before any work that costs money.
+    const retryAfter = await checkRateLimit();
+    if (retryAfter !== undefined) {
+        const describeWait = (seconds: number) => {
+            if (seconds < 90) {
+                return `${seconds} second${seconds === 1 ? "" : "s"}`;
+            }
+            const minutes = Math.ceil(seconds / 60);
+            return minutes < 90 ? `${minutes} minutes` : `${Math.ceil(minutes / 60)} hours`;
+        };
+        return failed(question, `Too many questions — try again in ${describeWait(retryAfter)}.`);
     }
 
     const countries = await fetchCountryGDP();
