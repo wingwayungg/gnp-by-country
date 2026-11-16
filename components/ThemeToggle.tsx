@@ -24,7 +24,7 @@ export default function ThemeToggle() {
     };
 
     return (
-        <button onClick={toggleTheme} className="btn btn-outline-secondary position-fixed top-0 end-0 m-3 z-3 rounded-circle d-flex align-items-center justify-content-center p-2" style={{ width: "40px", height: "40px" }} aria-label="Toggle theme" type="button">
+        <button onClick={toggleTheme} className="btn btn-outline-secondary btn-toolbar-icon" aria-label="Toggle theme" type="button">
             {theme === "light" ? "🌙" : "☀️"}
         </button>
     );

@@ -73,6 +73,17 @@ a {
   }
 }
 
+// Round 40px icon button used by the fixed top-right toolbar (GitHubLink, ThemeToggle).
+.btn-toolbar-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .btn-sort-gradient {
   background: var(--primary-gradient);
   color: #212529;

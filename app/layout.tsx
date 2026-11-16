@@ -1,5 +1,6 @@
 import { Outfit } from "next/font/google";
 import "../lib/global.scss";
+import GitHubLink from "@components/GitHubLink";
 import ThemeToggle from "@components/ThemeToggle";
 import { getInitialTheme } from "../lib/theme";
 
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: { readonly children: React.Reac
                 />
             </head>
             <body>
-                <ThemeToggle />
+                <div className="position-fixed top-0 end-0 m-3 z-3 d-flex gap-2">
+                    <GitHubLink />
+                    <ThemeToggle />
+                </div>
                 {children}
             </body>
         </html>
