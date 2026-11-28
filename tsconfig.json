@@ -39,7 +39,8 @@
         "./lib/type/*"
       ]
     },
-    "target": "es2022"
+    "target": "es2022",
+    "allowJs": true
   },
   "include": [
     "next-env.d.ts",
