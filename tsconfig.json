@@ -27,16 +27,16 @@
     ],
     "paths": {
       "@components/*": [
-        "./components/*"
+        "./app/_components/*"
       ],
       "@lib/*": [
-        "./lib/*"
+        "./app/_lib/*"
       ],
       "@hook/*": [
-        "./lib/hook/*"
+        "./app/_lib/hook/*"
       ],
       "@type/*": [
-        "./lib/type/*"
+        "./app/_lib/type/*"
       ]
     },
     "target": "es2022",

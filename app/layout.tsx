@@ -1,8 +1,8 @@
 import { Outfit } from "next/font/google";
-import "../lib/global.scss";
+import "./globals.scss";
 import GitHubLink from "@components/GitHubLink";
 import ThemeToggle from "@components/ThemeToggle";
-import { getInitialTheme } from "../lib/theme";
+import { getInitialTheme } from "@lib/theme";
 
 const outfit = Outfit({
     subsets: ["latin"],
