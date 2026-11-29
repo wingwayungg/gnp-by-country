@@ -2,7 +2,8 @@
 
 import { askQuestion } from "@lib/askQuestion";
 import { AskState } from "@type/askType";
-import { Component, ErrorInfo, ReactNode, useActionState } from "react";
+import { catchError, type ErrorInfo } from "next/error";
+import { RefObject, useActionState, useRef } from "react";
 import styles from "./PromptInput.module.scss";
 
 const IDLE: AskState = { status: "idle" };
@@ -16,11 +17,11 @@ const questionOf = (form: HTMLFormElement): string => {
 };
 
 type PromptFormProps = {
-    readonly initialState: AskState;
+    readonly initialState?: AskState;
     readonly onQuestion: (question: string) => void;
 };
 
-const PromptForm = ({ initialState, onQuestion }: PromptFormProps) => {
+const PromptForm = ({ initialState = IDLE, onQuestion }: PromptFormProps) => {
     // the form could submit without JS
     const [state, formAction, pending] = useActionState<AskState, FormData>(askQuestion, initialState);
 
@@ -83,12 +84,27 @@ const PromptForm = ({ initialState, onQuestion }: PromptFormProps) => {
     );
 };
 
-type PromptInputState = {
-    readonly failed: boolean;
+type PromptBoundaryProps = {
+    readonly question: RefObject<string>;
+};
+
+// React discards the subtree that threw, so the form below is always a fresh mount and takes the seeded
+// error as its initial state — no reset button, and the bar is usable again immediately. A fallback sits
+// outside the boundary that caught, so it renders a new boundary of its own: a second failure is caught
+// too instead of unmounting the page.
+const PromptFallback = ({ question }: PromptBoundaryProps, { error }: ErrorInfo) => {
+    console.error("The prompt bar's request never reached the server:", error);
+
+    return (
+        <PromptBoundary question={question}>
+            <PromptForm initialState={{ status: "error", question: question.current, error: TRANSPORT_ERROR }} onQuestion={(typed) => (question.current = typed)} />
+        </PromptBoundary>
+    );
 };
 
 /**
- * Error boundary around the prompt bar, and the only thing standing between the page and a blank screen.
+ * Error boundary (Next's `catchError`) around the prompt bar, and the only thing standing between the page
+ * and a blank screen.
  *
  * `askQuestion` returns an error state for every failure it can see, but it only runs once the request
  * reaches the server. A transport-layer failure — offline, a proxy 502 — rejects inside React instead,
@@ -96,31 +112,19 @@ type PromptInputState = {
  * see the README), nothing in `PromptForm` can catch it. Unhandled, that error unmounts the whole page,
  * table included, over one failed question.
  *
- * Catching it here keeps the blast radius to the prompt bar: the boundary re-mounts the form with the
+ * Catching it here keeps the blast radius to the prompt bar: the fallback re-mounts the form with the
  * failure already in state, so the answer area shows it like any other error and the user can retry.
  */
-export class PromptInput extends Component<object, PromptInputState> {
-    // Deliberately not state: it is written during a submit that must not re-render, and only read once
-    // the boundary has already caught, so the crashed form can repeat the question back to the user.
-    private question = "";
+const PromptBoundary = catchError(PromptFallback);
 
-    override state: PromptInputState = { failed: false };
+export const PromptInput = () => {
+    // Deliberately a ref, not state: it is written during a submit that must not re-render, and only read
+    // once the boundary has already caught, so the crashed form can repeat the question back to the user.
+    const question = useRef("");
 
-    static getDerivedStateFromError(): PromptInputState {
-        return { failed: true };
-    }
-
-    override componentDidCatch(error: Error, info: ErrorInfo) {
-        console.error("The prompt bar's request never reached the server:", error, info.componentStack);
-    }
-
-    private readonly rememberQuestion = (question: string) => {
-        this.question = question;
-    };
-
-    override render(): ReactNode {
-        // React discards the subtree that threw, so the form below is always a fresh mount and takes the
-        // seeded error as its initial state — no reset button, and the bar is usable again immediately.
-        return <PromptForm initialState={this.state.failed ? { status: "error", question: this.question, error: TRANSPORT_ERROR } : IDLE} onQuestion={this.rememberQuestion} />;
-    }
-}
+    return (
+        <PromptBoundary question={question}>
+            <PromptForm onQuestion={(typed) => (question.current = typed)} />
+        </PromptBoundary>
+    );
+};
