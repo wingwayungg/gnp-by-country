@@ -113,8 +113,8 @@ importers:
   .:
     dependencies:
       '@google/genai':
-        specifier: ^2.21.0
-        version: 2.21.0(supports-color@7.2.0)
+        specifier: ^3.7.0
+        version: 3.7.0(supports-color@7.2.0)
       '@upstash/ratelimit':
         specifier: ^2.2.4
         version: 2.2.4(@upstash/redis@1.41.1)
@@ -677,9 +677,9 @@ packages:
     peerDependencies:
       postcss: ^8.0.0
 
-  '@google/genai@2.21.0':
-    resolution: {integrity: sha512-+PDtco2/Z0ONdzCGekCoCT+O1VJS9xJQNN4XzQpXG/t3El/SWWMkCWlFRO1KmivOHPa4Q0VjUYu1HBKCZ/v33Q==}
-    engines: {node: '>=20.0.0'}
+  '@google/genai@3.7.0':
+    resolution: {integrity: sha512-WiPge/smwzi7Mzg9q1UrUs5R9nNWkpvLf0eBwcBz3FPHomygGFnJ7A9/BxTNgyvr26Jx/kBpURSMa+nB7DBe/g==}
+    engines: {node: '>=22.0.0'}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.25.2
     peerDependenciesMeta:
@@ -1201,9 +1201,6 @@ packages:
 
   '@types/json5@0.0.29':
     resolution: {integrity: sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==}
-
-  '@types/node@26.4.1':
-    resolution: {integrity: sha512-k97ENvZWtvA6yqz5/FS6a7duDgOPEeOQOc2iKS/nY6mX6qJUKtLnWzQS+Xj6tXweyj6ZcTAK2Qecetnvi9nCLA==}
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
@@ -2968,9 +2965,6 @@ packages:
   uncrypto@0.1.3:
     resolution: {integrity: sha512-Ql87qFHB3s/De2ClA9e0gsnS6zXG27SkTiSJwjCc9MebbfapQfuPzumMIUMi38ezPZVNFcHI9sUIepeQfw8J8Q==}
 
-  undici-types@8.3.0:
-    resolution: {integrity: sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ==}
-
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
@@ -3618,7 +3612,7 @@ snapshots:
       postcss: 8.5.34
       purgecss: 8.0.0
 
-  '@google/genai@2.21.0(supports-color@7.2.0)':
+  '@google/genai@3.7.0(supports-color@7.2.0)':
     dependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
       p-retry: 4.6.2
@@ -4016,10 +4010,6 @@ snapshots:
   '@types/json-schema@7.0.15': {}
 
   '@types/json5@0.0.29': {}
-
-  '@types/node@26.4.1':
-    dependencies:
-      undici-types: 8.3.0
 
   '@types/node@26.6.11':
     dependencies:
@@ -5727,7 +5717,7 @@ snapshots:
       '@protobufjs/path': 1.1.2
       '@protobufjs/pool': 1.1.0
       '@protobufjs/utf8': 1.1.2
-      '@types/node': 26.4.1
+      '@types/node': 26.6.11
       long: 5.3.2
 
   punycode@2.3.1: {}
@@ -6155,8 +6145,6 @@ snapshots:
       react: 19.3.1
 
   uncrypto@0.1.3: {}
-
-  undici-types@8.3.0: {}
 
   undici-types@8.9.0: {}
 
