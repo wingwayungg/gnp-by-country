@@ -3,3 +3,5 @@ allowBuilds:
   '@parcel/watcher': true
   protobufjs: false
   unrs-resolver: true
+overrides:
+  ws: ">=8.23.0"
