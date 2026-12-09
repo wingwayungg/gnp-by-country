@@ -1,4 +1,9 @@
 # GNP per person employed
+
+![SSG](https://img.shields.io/badge/SSG-Next.js-000000?logo=nextdotjs&logoColor=white)
+![Redis](https://img.shields.io/badge/Rate%20limit-Redis-FF4438?logo=redis&logoColor=white)
+[![PRs: Claude Code Action](https://img.shields.io/badge/PRs-Claude%20Code%20Action-D97757?logo=claude&logoColor=white)](.github/workflows/claude.yml)
+
 This is a simple website, listing the Gross National Product(GNP) per person employed of each country in the year 2020. The data is taken from [WorldBank](https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?end=2020&view=map). This webpage has two main purposes. First, the CNP per capita is widely discussed around the world, while the data of GNP per person employed is often overlooked. Second, this project serves as an exercise to practice Next.js and AI integration. The features of this project include:
   - AI assistant(powered by [Google Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview))
   - searching by keywords
