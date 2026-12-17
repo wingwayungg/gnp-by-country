@@ -6,6 +6,7 @@
 
 This is a simple website, listing the Gross National Product(GNP) per person employed of each country in the year 2020. The data is taken from [WorldBank](https://data.worldbank.org/indicator/SL.GDP.PCAP.EM.KD?end=2020&view=map). This webpage has two main purposes. First, the CNP per capita is widely discussed around the world, while the data of GNP per person employed is often overlooked. Second, this project serves as an exercise to practice Next.js and AI integration. The features of this project include:
   - AI assistant(powered by [Google Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview))
+  - AI evals
   - searching by keywords
   - filtering by GNP
   - sorting by name or value of GNP
@@ -41,6 +42,8 @@ The last four rows show the guardrails: a question unrelated to the dataset gets
   - **Form Optimization**. All forms in this app use uncontrolled inputs. Typing doesn't trigger any re-renders, because the values are read from `FormData` on submit, which reduces the number of re-renders. Client-side validation is likewise done on submit, using native attributes (e.g. `required` and `pattern` on the AI prompt).
 
   - **AI Question Answering**. The entire dataset (pre-sorted by value) passed in as a system instruction plus the user's question are sent to Gemini. The pre-sorting allows ranking questions like "top 5" are answered by reading consecutive lines rather than sorting all numbers in model, prone to error from my test result. Gemini by default uses [implicit context caching](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview#implicit-caching) as it recognizes identical instruction (i.e. dataset) on every request even thought the question changes, so the LLM answers faster by reusing internal cached neural states. Explicit caching is avoided on purpose: it makes no sense to keep the data in memory for a low-traffic personal site every hour.
+
+  - **AI Evals**. Evals measure AI agent performance, such as accuracy and speed, to keep agent logic robust across e.g. LLM version migration. For now, `pnpm eval` only run locally whenever I change the prompt, config or model. In the future, I may add a CI job that only triggered by changes to app/_lib/promptBuilder.ts, evals/** or the default model, plus a weekly run to catch the hosted model drifting.
 
   - **Rate Limiting**. Each visitor (keyed by IP, IPv6 by its /64 prefix) can ask 5 questions per minute and 30 per day. To check per IP, the counters live in [Upstash Redis](https://upstash.com/) rather than in server memory, because on a serverless host every instance would otherwise keep its own count.
 
