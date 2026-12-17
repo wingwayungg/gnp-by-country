@@ -1,6 +1,7 @@
 allowBuilds:
   '@google/genai': false
   '@parcel/watcher': true
+  esbuild: false
   protobufjs: false
   unrs-resolver: true
 overrides:

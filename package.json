@@ -5,7 +5,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "eval": "tsx --env-file-if-exists=.env.local evals/run.mts"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
@@ -29,6 +30,7 @@
     "postcss-flexbugs-fixes": "^5.0.2",
     "postcss-preset-env": "^11.6.3",
     "sass": "^1.108.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.2"
   }
 }
